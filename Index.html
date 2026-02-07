@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loading...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #111;
+    }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: #00a000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      z-index: 9999;
+      text-align: center;
+    }
+    #title {
+      font-size: 48px;
+      font-weight: bold;
+    }
+    #timer {
+      margin-top: 20px;
+      font-size: 36px;
+      opacity: 0.9;
+    }
+    #small {
+      margin-top: 12px;
+      font-size: 18px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+<div id="overlay">
+  <div id="title">Loading...</div>
+  <div id="timer">10</div>
+  <div id="small">System checking…</div>
+</div>
+
+<audio id="sound" src="sound.wav" autoplay></audio>
+
+<script>
+  let timeLeft = 10;
+  const timerEl = document.getElementById("timer");
+
+  const countdown = setInterval(() => {
+    timeLeft--;
+    timerEl.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      window.location.href = "https://www.google.com";
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
